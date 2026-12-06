@@ -54,8 +54,29 @@ SPORT = {
     "virtual_ride": "home_trainer", "gravel_cycling": "gravel", "cyclocross": "cyclocross",
     "running": "course_a_pied", "street_running": "course_a_pied", "trail_running": "course_a_pied",
     "hiking": "rando", "strength_training": "muscu", "lap_swimming": "natation",
-    "resort_skiing": "ski", "rowing_v2": "aviron",
+    "resort_skiing": "ski", "rowing_v2": "aviron", "cycling": "route",
 }
+
+
+def sport_de(type_garmin):
+    """Sport d'apres le type Garmin : table exacte, sinon mots du type. Une montre (Forerunner...) enregistre
+    souvent le velo en « cycling » generique ; « motorcycling » n'est pas du velo."""
+    if type_garmin in SPORT:
+        return SPORT[type_garmin]
+    k = (type_garmin or "").lower()
+    if "motor" not in k and any(m in k for m in ("cycl", "biking", "bike", "ride")):
+        if "indoor" in k or "virtual" in k:
+            return "home_trainer"
+        if "mountain" in k or "mtb" in k:
+            return "vtt"
+        if "gravel" in k:
+            return "gravel"
+        return "route"
+    for mots, sp in ((("run",), "course_a_pied"), (("swim",), "natation"), (("hik",), "rando"), (("ski",), "ski"),
+                     (("row",), "aviron"), (("strength",), "muscu")):
+        if any(m in k for m in mots):
+            return sp
+    return "autre"
 VELO = {"route", "vtt", "home_trainer", "gravel", "cyclocross"}
 
 
@@ -65,7 +86,7 @@ def entier(x):
 
 toutes = []
 for a in json.loads((BRUT / "sorties.json").read_text()):
-    sport = SPORT.get(a["activityType"]["typeKey"], "autre")
+    sport = sport_de(a["activityType"]["typeKey"])
     if "kine" in unicodedata.normalize("NFD", a.get("activityName") or "").encode("ascii", "ignore").decode().lower():
         sport = "muscu"  # profil d'activite « Kiné » de la montre, quel que soit son type Garmin
     velo = sport in VELO

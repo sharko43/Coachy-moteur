@@ -59,7 +59,9 @@ for s in json.loads((ICI / "calcul/sorties_toutes.json").read_text()):
 # 3. Boucle sur les jours
 jours = []
 ctl = atl = 0.0
-d = dt.date.fromisoformat(min(tss)) if tss else FIN - dt.timedelta(days=364)
+# debut : la donnee la plus ancienne, sortie velo ou sante (sommeil, VFC, resume du jour) ; 365 jours gardes au plus
+dates = [k for k in (*tss, *sommeil, *vfc, *resume) if k]
+d = dt.date.fromisoformat(min(dates)) if dates else FIN - dt.timedelta(days=364)
 while d <= FIN:
     k = d.isoformat()
     tsb = ctl - atl
