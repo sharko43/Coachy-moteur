@@ -5,11 +5,11 @@ Entree : donnees_brutes/<dernier dossier>/{sommeil,vfc,resume_jours,body_battery
 Sortie : base/donnees/jours.json (365 derniers jours)
          base/donnees/charge.json (TSS, CTL, ATL, TSB de tout l'historique, pour les longues periodes)
 
-Charge (velo seulement), modele classique :
+Charge (velo + course a pied + natation, TSS du script 2), modele classique :
   CTL(j) = CTL(j-1) + (TSS(j) - CTL(j-1)) / 42     forme, valeur du soir
   ATL(j) = ATL(j-1) + (TSS(j) - ATL(j-1)) / 7      fatigue, valeur du soir
   TSB(j) = CTL(j-1) - ATL(j-1)                     fraicheur du matin
-Calcule depuis la premiere sortie velo pour que la CTL soit stabilisee.
+Calcule depuis la donnee la plus ancienne pour que la CTL soit stabilisee.
 
 Alertes du matin (une par critere) :
   vfc     : moyenne VFC des 7 dernieres nuits sous le bas de sa zone normale (comme le statut Garmin ;
@@ -50,10 +50,10 @@ for tranche in charger("body_battery"):
         if points:
             bb_derniere[x["date"]] = (points[-1][1], dt.datetime.fromtimestamp(points[-1][0] / 1000).strftime("%H:%M"))
 
-# 2. TSS velo par jour
+# 2. TSS par jour (tous les sports qui ont un TSS : velo, course a pied, natation)
 tss = {}
 for s in json.loads((ICI / "calcul/sorties_toutes.json").read_text()):
-    if s["velo"] and s["tss"]:
+    if s["tss"]:
         tss[s["date"]] = tss.get(s["date"], 0) + s["tss"]
 
 # 3. Boucle sur les jours

@@ -12,6 +12,9 @@ TSS d'une sortie velo :
   - sans puissance, avec FC   : IF_fc = (FCmoy - FC_REPOS) / (FC_SEUIL - FC_REPOS) ;
     FC_SEUIL a ajuster sur les sorties ayant puissance ET FC (TSS total estime = mesure) ;
   - sans rien                 : IF = 0.65.
+Course a pied et natation comptent aussi dans la charge (le coach reste un coach velo) :
+  course a pied : TSS sur la FC, meme formule (sans FC : IF = 0.65) ;
+  natation : IF = 0.65 sur la duree (FC du poignet peu fiable dans l'eau).
 Les autres sports ne comptent pas dans la charge (TSS vide).
 
 Course probable : velo, 45 min a 5 h, et (IF >= 0.85 et FCmoy >= FC_COURSE[0]) ou (pas de puissance et
@@ -78,6 +81,7 @@ def sport_de(type_garmin):
             return sp
     return "autre"
 VELO = {"route", "vtt", "home_trainer", "gravel", "cyclocross"}
+CHARGE_AUTRES = {"course_a_pied", "natation"}  # comptent dans la charge, pas dans le coaching velo
 
 
 def entier(x):
@@ -106,11 +110,11 @@ for a in json.loads((BRUT / "sorties.json").read_text()):
         if_ = np_ / ftp_tss
         tss = h * if_ ** 2 * 100
         source = "puissance"
-    elif velo and fc:
+    elif (velo or sport == "course_a_pied") and fc:
         if_fc = min(max((fc - FC_REPOS) / (FC_SEUIL - FC_REPOS), 0.3), 1.2)
         tss = h * if_fc ** 2 * 100
         source = "fc"
-    elif velo:
+    elif velo or sport in CHARGE_AUTRES:
         tss = h * 0.65 ** 2 * 100
         source = "duree"
 
