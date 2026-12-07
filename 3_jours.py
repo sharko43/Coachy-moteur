@@ -5,9 +5,10 @@ Entree : donnees_brutes/<dernier dossier>/{sommeil,vfc,resume_jours,body_battery
 Sortie : base/donnees/jours.json (365 derniers jours)
          base/donnees/charge.json (TSS, CTL, ATL, TSB de tout l'historique, pour les longues periodes)
 
-Charge (velo + course a pied + natation, TSS du script 2), modele classique :
-  CTL(j) = CTL(j-1) + (TSS(j) - CTL(j-1)) / 42     forme, valeur du soir
-  ATL(j) = ATL(j-1) + (TSS(j) - ATL(j-1)) / 7      fatigue, valeur du soir
+Charge (TSS du script 2), modele classique ; la natation compte dans la fatigue (ATL) mais pas dans la forme
+(CTL) : peu de transfert vers le velo (Millet et al. 2002) :
+  CTL(j) = CTL(j-1) + (TSS(j) - CTL(j-1)) / 42     forme, valeur du soir (velo + course a pied)
+  ATL(j) = ATL(j-1) + (TSS(j) - ATL(j-1)) / 7      fatigue, valeur du soir (tous les sports qui ont un TSS)
   TSB(j) = CTL(j-1) - ATL(j-1)                     fraicheur du matin
 Calcule depuis la donnee la plus ancienne pour que la CTL soit stabilisee.
 
@@ -15,8 +16,9 @@ Alertes du matin (une par critere) :
   vfc     : moyenne VFC des 7 dernieres nuits sous le bas de sa zone normale (comme le statut Garmin ;
             la moyenne 7 j est plus fiable qu'une nuit isolee : Plews, guide AIS)
   fc      : FC repos >= moyenne des 28 jours precedents + 4 bpm
-  sommeil : nuit < 6 h 30
-  tsb     : TSB < -25
+  sommeil : 3 nuits de suite < 6 h 30, ou moyenne des 7 dernieres nuits < 6 h 30 (une nuit courte isolee
+            ne change pas la performance du lendemain : Fullagar et al. 2015)
+  La TSB n'est pas une alerte : descriptive, elle ne predit pas la fatigue a elle seule.
   statut = vert (0 alerte), orange (1), rouge (2 et plus)
 """
 import datetime as dt
@@ -51,10 +53,12 @@ for tranche in charger("body_battery"):
             bb_derniere[x["date"]] = (points[-1][1], dt.datetime.fromtimestamp(points[-1][0] / 1000).strftime("%H:%M"))
 
 # 2. TSS par jour (tous les sports qui ont un TSS : velo, course a pied, natation)
-tss = {}
+tss, tss_forme = {}, {}
 for s in json.loads((ICI / "calcul/sorties_toutes.json").read_text()):
     if s["tss"]:
         tss[s["date"]] = tss.get(s["date"], 0) + s["tss"]
+        if s["sport"] != "natation":
+            tss_forme[s["date"]] = tss_forme.get(s["date"], 0) + s["tss"]
 
 # 3. Boucle sur les jours
 jours = []
@@ -66,7 +70,7 @@ while d <= FIN:
     k = d.isoformat()
     tsb = ctl - atl
     t = tss.get(k, 0)
-    ctl += (t - ctl) / 42
+    ctl += (tss_forme.get(k, 0) - ctl) / 42
     atl += (t - atl) / 7
 
     s, v, r = sommeil.get(k, {}), vfc.get(k, {}), resume.get(k, {})
@@ -112,10 +116,10 @@ for i, j in enumerate(jours):
         alertes.append("vfc")
     if j["fc_repos"] and j["fc_repos_28j"] and j["fc_repos"] >= j["fc_repos_28j"] + 4:
         alertes.append("fc")
-    if j["sommeil_min"] and j["sommeil_min"] < 390:
+    nuits = [x["sommeil_min"] for x in jours[max(0, i - 6):i + 1] if x["sommeil_min"]]
+    trois = [x["sommeil_min"] for x in jours[max(0, i - 2):i + 1]]
+    if (len(trois) == 3 and all(x and x < 390 for x in trois)) or (len(nuits) >= 5 and st.mean(nuits) < 390):
         alertes.append("sommeil")
-    if j["tsb"] < -25:
-        alertes.append("tsb")
     j["alertes"] = alertes
     j["statut"] = ["vert", "orange"][len(alertes)] if len(alertes) < 2 else "rouge"
 

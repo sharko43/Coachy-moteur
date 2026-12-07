@@ -9,11 +9,14 @@ TSS d'une sortie velo :
   - avec capteur de puissance : TSS = h * (NP / FTP)^2 * 100 ; FTP = FTP de travail en vigueur ce jour-la
     (FTP_TRAVAIL_DEBUT puis chaque FTP adoptee dans la page, base/athlete/ftp.json) ; avant la premiere :
     FTP de Garmin ce jour-la (au moins FTP_MIN, si la FTP de Garmin a longtemps ete trop basse) ;
-  - sans puissance, avec FC   : IF_fc = (FCmoy - FC_REPOS) / (FC_SEUIL - FC_REPOS) ;
+  - sans puissance, avec FC   : temps passe dans chaque zone de FC de Garmin (hrTimeInZone) ; pour chaque zone,
+    IF = (FC du milieu de la zone - FC_REPOS) / (FC_SEUIL - FC_REPOS) ; TSS = somme h_zone * IF^2 * 100 ;
+    temps sous la zone 1 a IF 0.4. Plus juste que la FC moyenne : la charge croit plus vite que l'intensite
+    (hrTSS, TrainingPeaks ; TRIMP de Banister). Sans temps par zone : IF sur la FC moyenne ;
     FC_SEUIL a ajuster sur les sorties ayant puissance ET FC (TSS total estime = mesure) ;
   - sans rien                 : IF = 0.65.
 Course a pied et natation comptent aussi dans la charge (le coach reste un coach velo) :
-  course a pied : TSS sur la FC, meme formule (sans FC : IF = 0.65) ;
+  course a pied : TSS sur la FC, meme methode avec les zones de course de Garmin si elles existent (sans FC : IF = 0.65) ;
   natation : IF = 0.65 sur la duree (FC du poignet peu fiable dans l'eau).
 Les autres sports ne comptent pas dans la charge (TSS vide).
 
@@ -51,6 +54,21 @@ FTP_MIN = REGLAGES.get("ftp_min", 0)
 FC_REPOS = REGLAGES.get("fc_repos") or ZG.get("restingHeartRateUsed") or 50
 FC_SEUIL = REGLAGES.get("fc_seuil") or ZG.get("lactateThresholdHeartRateUsed") or 170
 FC_COURSE = REGLAGES.get("fc_course") or [FC_SEUIL - 11, FC_SEUIL - 6]
+
+
+def if_fc(fc):
+    return min(max((fc - FC_REPOS) / (FC_SEUIL - FC_REPOS), 0.3), 1.2)
+
+
+def tss_fc(a, h, fc, sport):
+    """TSS sur la FC : par zone si Garmin donne le temps par zone (zones de course pour la course a pied)."""
+    Z = (ZONES_GARMIN.get("RUNNING") if sport == "course_a_pied" else None) or ZG
+    t = [(a.get(f"hrTimeInZone_{i}") or 0) / 3600 for i in range(1, 6)]
+    bas = [Z.get(f"zone{i}Floor") for i in range(1, 6)] + [Z.get("maxHeartRateUsed")]
+    if sum(t) < 0.5 * h or not all(bas):
+        return h * if_fc(fc) ** 2 * 100
+    tss = sum(ti * if_fc((bas[i] + bas[i + 1]) / 2) ** 2 * 100 for i, ti in enumerate(t))
+    return tss + max(0, h - sum(t)) * 0.4 ** 2 * 100
 DUREES = [1, 2, 5, 10, 20, 30, 60, 120, 300, 600, 1200, 1800, 3600, 7200, 18000]
 SPORT = {
     "road_biking": "route", "mountain_biking": "vtt", "indoor_cycling": "home_trainer",
@@ -111,8 +129,7 @@ for a in json.loads((BRUT / "sorties.json").read_text()):
         tss = h * if_ ** 2 * 100
         source = "puissance"
     elif (velo or sport == "course_a_pied") and fc:
-        if_fc = min(max((fc - FC_REPOS) / (FC_SEUIL - FC_REPOS), 0.3), 1.2)
-        tss = h * if_fc ** 2 * 100
+        tss = tss_fc(a, h, fc, sport)
         source = "fc"
     elif velo or sport in CHARGE_AUTRES:
         tss = h * 0.65 ** 2 * 100
