@@ -20,6 +20,8 @@ BRUT = sorted((ICI / "donnees_brutes").iterdir())[-1]
 F_REGLAGES = ICI / "base/athlete/reglages.json"
 REGLAGES = json.loads(F_REGLAGES.read_text()) if F_REGLAGES.exists() else {}
 POIDS_DECLARE = REGLAGES.get("poids_declare")
+if isinstance(POIDS_DECLARE, (int, float)):  # simple nombre (ancien format du questionnaire) : sans date, compte comme le plus ancien
+    POIDS_DECLARE = {"date": "0000-00-00", "kg": POIDS_DECLARE}
 AGE = REGLAGES.get("age")
 CATEGORIE = REGLAGES.get("categorie")
 ZONES_P = [  # (zone, nom, % FTP bas, % FTP haut) ; une zone commence 1 W au-dessus de % bas
