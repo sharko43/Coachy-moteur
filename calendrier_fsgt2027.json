@@ -1,0 +1,322 @@
+{
+ "courses": [
+  {
+   "date": "2027-02-28",
+   "dept": "66",
+   "lieu": "Tautavel",
+   "note": "",
+   "organisateur": "CC Rivesaltes"
+  },
+  {
+   "date": "2027-03-07",
+   "dept": "82",
+   "lieu": "Merles",
+   "note": "",
+   "organisateur": "US Castelsagrat"
+  },
+  {
+   "date": "2027-03-13",
+   "dept": "31",
+   "lieu": "Montoussin",
+   "note": "",
+   "organisateur": "Longages EC"
+  },
+  {
+   "date": "2027-03-14",
+   "dept": "81",
+   "lieu": "Albi Séquestre",
+   "note": "",
+   "organisateur": "Albi VS"
+  },
+  {
+   "date": "2027-03-21",
+   "dept": "31",
+   "lieu": "Launac",
+   "note": "",
+   "organisateur": "TOAC"
+  },
+  {
+   "date": "2027-03-27",
+   "dept": "09",
+   "lieu": "Fabas",
+   "note": "",
+   "organisateur": "Couserans Cycliste Pyrénées"
+  },
+  {
+   "date": "2027-03-29",
+   "dept": "11",
+   "lieu": "Villeneuve-la-Comptal",
+   "note": "",
+   "organisateur": "Altitude Cycling Occitanie"
+  },
+  {
+   "date": "2027-04-04",
+   "dept": "82",
+   "lieu": "Campsas",
+   "note": "",
+   "organisateur": "VC Campsas"
+  },
+  {
+   "date": "2027-04-10",
+   "dept": "31",
+   "lieu": "Longages",
+   "note": "",
+   "organisateur": "Longages EC"
+  },
+  {
+   "date": "2027-04-11",
+   "dept": "81",
+   "lieu": "Cap Découverte",
+   "note": "",
+   "organisateur": "VC Blaye"
+  },
+  {
+   "date": "2027-04-17",
+   "dept": "82",
+   "lieu": "Castelsagrat",
+   "note": "",
+   "organisateur": "US Castelsagrat"
+  },
+  {
+   "date": "2027-04-24",
+   "dept": "31",
+   "lieu": "Beaupuy",
+   "note": "",
+   "organisateur": "C2r"
+  },
+  {
+   "date": "2027-04-25",
+   "dept": "31",
+   "lieu": "Muret",
+   "note": "",
+   "organisateur": "Muret"
+  },
+  {
+   "date": "2027-05-01",
+   "dept": "31",
+   "lieu": "Balma",
+   "note": "",
+   "organisateur": "Balma VS"
+  },
+  {
+   "date": "2027-05-06",
+   "dept": "82",
+   "lieu": "Montauban Le Ramier",
+   "note": "",
+   "organisateur": "Montauban MC82"
+  },
+  {
+   "date": "2027-05-09",
+   "dept": "31",
+   "lieu": "Aussonne",
+   "note": "",
+   "organisateur": "TOAC"
+  },
+  {
+   "date": "2027-05-16",
+   "dept": "81",
+   "lieu": "Sorèze · Tour du Tarn Montagne Noire",
+   "note": "matin CLM + championnat régional CLM, après-midi en ligne",
+   "organisateur": "Sorèze VC"
+  },
+  {
+   "date": "2027-05-22",
+   "dept": "31",
+   "lieu": "Tour du Fousseret",
+   "note": "22 et 23 mai",
+   "organisateur": "AC Fousseret"
+  },
+  {
+   "date": "2027-05-26",
+   "dept": "81",
+   "lieu": "Albi Séquestre",
+   "note": "semi-nocturne",
+   "organisateur": "Albi VS"
+  },
+  {
+   "date": "2027-05-30",
+   "dept": "81",
+   "lieu": "St Agnan",
+   "note": "championnat interdépartemental Occitanie-Pyrénées",
+   "organisateur": "Lavaur VC"
+  },
+  {
+   "date": "2027-06-06",
+   "dept": "31",
+   "lieu": "Caujac",
+   "note": "",
+   "organisateur": "Empalot VC"
+  },
+  {
+   "date": "2027-06-13",
+   "dept": "31",
+   "lieu": "Paulhac",
+   "note": "championnat régional Occitanie-Pyrénées, matin",
+   "organisateur": "UC31"
+  },
+  {
+   "date": "2027-06-16",
+   "dept": "81",
+   "lieu": "Albi Séquestre",
+   "note": "semi-nocturne",
+   "organisateur": "Albi VS"
+  },
+  {
+   "date": "2027-06-20",
+   "dept": "31",
+   "lieu": "Noueilles",
+   "note": "",
+   "organisateur": "CC Castanet"
+  },
+  {
+   "date": "2027-06-25",
+   "dept": "31",
+   "lieu": "Poucharramet",
+   "note": "soirée",
+   "organisateur": "AC Fousseret"
+  },
+  {
+   "date": "2027-06-27",
+   "dept": "66",
+   "lieu": "Rivesaltes",
+   "note": "",
+   "organisateur": "CC Rivesaltes"
+  },
+  {
+   "date": "2027-06-30",
+   "dept": "81",
+   "lieu": "Albi Séquestre",
+   "note": "soirée",
+   "organisateur": "Albi VS"
+  },
+  {
+   "date": "2027-07-02",
+   "dept": "",
+   "lieu": "Championnat national FSGT · Bessières",
+   "note": "2 au 4 juillet",
+   "organisateur": "CNAV"
+  },
+  {
+   "date": "2027-07-04",
+   "dept": "31",
+   "lieu": "Candie",
+   "note": "matin, sous réserve",
+   "organisateur": ""
+  },
+  {
+   "date": "2027-07-07",
+   "dept": "81",
+   "lieu": "Albi Séquestre",
+   "note": "soirée",
+   "organisateur": "Albi VS"
+  },
+  {
+   "date": "2027-07-11",
+   "dept": "31",
+   "lieu": "Candie",
+   "note": "matin, sous réserve",
+   "organisateur": ""
+  },
+  {
+   "date": "2027-07-17",
+   "dept": "31",
+   "lieu": "Rieumes",
+   "note": "soirée",
+   "organisateur": "AC Fousseret"
+  },
+  {
+   "date": "2027-07-18",
+   "dept": "31",
+   "lieu": "Candie",
+   "note": "matin, sous réserve",
+   "organisateur": ""
+  },
+  {
+   "date": "2027-07-25",
+   "dept": "31",
+   "lieu": "Candie",
+   "note": "matin, sous réserve",
+   "organisateur": ""
+  },
+  {
+   "date": "2027-07-31",
+   "dept": "31",
+   "lieu": "Aurignac",
+   "note": "",
+   "organisateur": "AC Fousseret"
+  },
+  {
+   "date": "2027-08-01",
+   "dept": "31",
+   "lieu": "Candie",
+   "note": "matin, sous réserve",
+   "organisateur": ""
+  },
+  {
+   "date": "2027-08-08",
+   "dept": "31",
+   "lieu": "Candie",
+   "note": "matin, sous réserve",
+   "organisateur": ""
+  },
+  {
+   "date": "2027-08-15",
+   "dept": "31",
+   "lieu": "Longages",
+   "note": "matin",
+   "organisateur": "Longages EC"
+  },
+  {
+   "date": "2027-08-22",
+   "dept": "81",
+   "lieu": "Castres",
+   "note": "",
+   "organisateur": "UC Castraise"
+  },
+  {
+   "date": "2027-08-29",
+   "dept": "31",
+   "lieu": "Balma",
+   "note": "",
+   "organisateur": "Balma OC"
+  },
+  {
+   "date": "2027-09-04",
+   "dept": "31",
+   "lieu": "Rieumes",
+   "note": "",
+   "organisateur": "AC Fousseret"
+  },
+  {
+   "date": "2027-09-05",
+   "dept": "31",
+   "lieu": "Roquettes",
+   "note": "",
+   "organisateur": "VC Roquettes O"
+  },
+  {
+   "date": "2027-09-12",
+   "dept": "31",
+   "lieu": "Pins-Justaret",
+   "note": "",
+   "organisateur": "CPRS"
+  },
+  {
+   "date": "2027-09-18",
+   "dept": "31",
+   "lieu": "Montespan",
+   "note": "",
+   "organisateur": "AS Muret"
+  },
+  {
+   "date": "2027-09-26",
+   "dept": "82",
+   "lieu": "Fabas",
+   "note": "",
+   "organisateur": "AS Gagnac"
+  }
+ ],
+ "maj": "2026-11-21",
+ "source": "https://www.cyclismefsgt31.fr/images/cyclisme_fsgt31/route/calendrier/2027/Calendrier_Route_2027_V2.pdf",
+ "titre": "Calendrier route FSGT Occitanie-Pyrénées 2027"
+}
