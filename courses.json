@@ -1,4 +1,116 @@
 {
  "maj": "2026-12-07",
- "courses": []
+ "courses": [
+  {
+   "cle": "66-sud-la-cyclo-uci-gran-fondo-qualification-mondiale-2026",
+   "nom": "66° Sud – La Cyclo, UCI Gran Fondo (qualification mondiale)",
+   "alias": [
+    "UCI 66 Degrés Sud"
+   ],
+   "type": "cyclo",
+   "fiche": {
+    "trouve": true,
+    "donnees_officielles": true,
+    "nom_officiel": "66° Sud – La Cyclo, UCI Gran Fondo (qualification mondiale)",
+    "site_officiel": "https://66-degres-sud.fr/la-cyclo-2025-aventure-cyclosportive-et-cyclotouristique/",
+    "annee_donnees": 2026,
+    "date": null,
+    "km": 186,
+    "dplus": 2273,
+    "lieu": "Canet-en-Roussillon (Perpignan Méditerranée), Pyrénées-Orientales",
+    "type_effort": "vallonné",
+    "duree_estimee": "5 h 45 à 6 h 30",
+    "exigence": "Longue sortie de 186 km avec environ 2 300 m de D+, plutôt roulante et vallonnée, sans grand col. La qualification se joue sur le rythme soutenu en peloton et sur les relances dans la seconde moitié.",
+    "efforts_cles": [
+     "Départ rapide en peloton sur la côte",
+     "Enchaînement de bosses dans l'arrière-pays (Llauro, Tautavel)",
+     "Relances après le km 130 (barrière horaire)",
+     "Finale en peloton pour le top 25 %"
+    ],
+    "montees": [],
+    "sources": [
+     "https://66-degres-sud.fr/la-cyclo-2025-aventure-cyclosportive-et-cyclotouristique/",
+     "https://www.66-degres-sud.fr"
+    ],
+    "le": "2026-12-07T10:00:41+01:00"
+   }
+  },
+  {
+   "cle": "l-ardechoise-la-volcanique-2027",
+   "nom": "L'Ardéchoise – La Volcanique",
+   "alias": [
+    "Ardéchoise · la Volcanique"
+   ],
+   "type": "cyclo",
+   "fiche": {
+    "trouve": true,
+    "donnees_officielles": true,
+    "nom_officiel": "L'Ardéchoise – La Volcanique",
+    "site_officiel": "https://www.ardechoise.com",
+    "km": 177,
+    "dplus": 3325,
+    "date": "2027-06-12",
+    "annee_donnees": 2027,
+    "lieu": "Saint-Félicien (Ardèche)",
+    "type_effort": "montagne",
+    "montees": [],
+    "duree_estimee": "8 h 30 à 10 h",
+    "exigence": "Parcours long et très vallonné, avec plus de 3 300 m de dénivelé en 177 km et une succession de cols. La course se joue sur la gestion de l'allure et de l'alimentation dans la durée.",
+    "efforts_cles": [
+     "Régularité dès les premiers cols",
+     "Montée du Col de Mézilhac",
+     "Col de l'Escrinet en fin de parcours",
+     "Alimentation sur 9 h d'effort"
+    ],
+    "sources": [
+     "https://www.ardechoise.com"
+    ],
+    "le": "2026-12-07T10:00:35+01:00"
+   }
+  },
+  {
+   "cle": "l-etape-du-tour-de-france-femmes-avec-zwift-2027",
+   "nom": "L'Étape du Tour de France Femmes avec Zwift",
+   "alias": [
+    "L'Étape du Tour Femmes"
+   ],
+   "type": "cyclo",
+   "fiche": {
+    "trouve": true,
+    "donnees_officielles": true,
+    "nom_officiel": "L'Étape du Tour de France Femmes avec Zwift",
+    "date": "2027-08-08",
+    "annee_donnees": 2027,
+    "km": 138,
+    "dplus": 2460,
+    "lieu": "Puy-de-Dôme (Chaîne des Volcans, Panoramique des Dômes)",
+    "site_officiel": "https://www.letourfemmes.fr/fr/etape-du-tour-de-france-femmes-avec-zwift",
+    "type_effort": "montagne",
+    "montees": [
+     {
+      "nom": "Col de Guéry"
+     },
+     {
+      "nom": "Super Besse"
+     },
+     {
+      "nom": "Circuit de Charade"
+     }
+    ],
+    "duree_estimee": "5 h 30 à 6 h 30",
+    "exigence": "Parcours de moyenne montagne volcanique, avec environ 2 460 m de D+ sur 138 km. La course se joue sur l'enchaînement des cols du Sancy (Guéry, Super Besse) et la fatigue accumulée avant le final.",
+    "efforts_cles": [
+     "Col de Guéry à tempo soutenu",
+     "Montée de Super Besse au seuil",
+     "Gestion de l'allure sur le circuit de Charade",
+     "Relances répétées en fin de parcours"
+    ],
+    "sources": [
+     "https://www.letourfemmes.fr/fr/actus/2027/sacre-au-puy-de-dome/1302629",
+     "https://www.letourfemmes.fr/fr/etape-du-tour-de-france-femmes-avec-zwift"
+    ],
+    "le": "2026-12-07T10:00:45+01:00"
+   }
+  }
+ ]
 }
