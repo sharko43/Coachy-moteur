@@ -150,6 +150,7 @@ for a in json.loads((BRUT / "sorties.json").read_text()):
         "sport": sport,
         "velo": velo,
         "duree_min": round(h * 60),
+        "duree_tot_min": round(a["elapsedDuration"] / 60) if a.get("elapsedDuration") else None,  # pauses comprises (sudation)
         "km": round(km, 1) if km else None,
         "dplus": dplus,
         "p_moy": entier(p_moy),
